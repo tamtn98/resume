@@ -41,6 +41,22 @@ jobs:
               ghcr.io/rendercv/rendercv render "$f" --pdf-path "$out" -nopng
           done
 
+      # GitHub previews PDFs stored in a branch (release assets only download).
+      # The pdf branch is force-pushed as a single commit, so it never grows history.
+      - name: Publish PDFs to the pdf branch for in-browser preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan pdf
+          cp rendercv_output/pdf/*.pdf .
+          printf '%s\n' \
+            "# Resume PDFs (auto-generated)" "" \
+            "Rendered by CI from \`main\` at ${GITHUB_SHA::7}. This branch is overwritten on every resume change, so don't edit it." \
+            > README.md
+          git add -- *.pdf README.md
+          git commit -q -m "PDFs rendered from ${GITHUB_SHA::7}"
+          git push --force origin pdf
+
       - name: Replace the "latest" release with the new PDFs
         env:
           GH_TOKEN: ${{ github.token }}

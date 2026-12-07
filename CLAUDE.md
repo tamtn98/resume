@@ -24,7 +24,8 @@ To check an edit, render it and confirm it finishes without validation errors. R
 
 - **Triggers:** pushes to `main` that touch a root `*.yaml`/`*.yml` file or the workflow file itself, plus manual dispatch. Editing README or CLAUDE.md does not start it. A newer push cancels an older run that is still going.
 - **What it does:** renders every root YAML (`X.yaml` → `X.pdf`), deletes the `latest` release and its tag, then recreates it at the pushed commit with all the PDFs attached and marks it Latest. There is always exactly one release, and a deleted YAML's PDF disappears from it. **Any YAML at the root is treated as a resume**, so don't leave scratch YAML files there.
-- The workflow never commits to the repo, so there's no need to pull after pushing. Stable download URL: `https://github.com/<owner>/<repo>/releases/download/latest/<yaml-basename>.pdf`. The repo is private, so release links need repo access.
+- It also force-pushes the same PDFs, plus a small README, as a single orphan commit to the `pdf` branch. This exists because GitHub previews PDFs stored in a branch, while release assets can only be downloaded. Never work on or merge the `pdf` branch, since it is overwritten on every run.
+- The workflow never commits to `main`, so there's no need to pull after pushing. Stable download URL: `https://github.com/<owner>/<repo>/releases/download/latest/<yaml-basename>.pdf`. The repo is private, so release links need repo access.
 - CI renders with the `ghcr.io/rendercv/rendercv` Docker image, not the pinned local version, so a field that works locally could still break in CI if the image's version differs.
 
 ## Resume YAML conventions
