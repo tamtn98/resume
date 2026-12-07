@@ -4,24 +4,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A single-page resume built with [RenderCV](https://docs.rendercv.com) (v2.8). The only source file is `Tran_Nhan_Tam_Resume.yaml`. RenderCV turns it into Typst and then a PDF. There is no application code, and there are no tests or linters.
+Resumes built with [RenderCV](https://docs.rendercv.com) (v2.8). Each `*.yaml`/`*.yml` file at the repo root is one resume (currently just `Tran_Nhan_Tam_Resume.yaml`). RenderCV turns it into Typst and then a PDF, which is committed as `pdf/<yaml-basename>.pdf`. There is no application code, and there are no tests or linters.
 
 ## Commands
 
 The local virtualenv at `.venv/` already has RenderCV installed (Windows layout, so `Scripts/` rather than `bin/`):
 
 ```sh
-.venv/Scripts/rendercv render Tran_Nhan_Tam_Resume.yaml          # writes rendercv_output/*.pdf (+ .typ, PNGs)
-.venv/Scripts/rendercv render Tran_Nhan_Tam_Resume.yaml --watch  # re-render on save
+.venv/Scripts/rendercv render Tran_Nhan_Tam_Resume.yaml -nopng                 # Typst to rendercv_output/, PDF named after cv.name
+.venv/Scripts/rendercv render Tran_Nhan_Tam_Resume.yaml -nopng --watch         # re-render on save
+.venv/Scripts/rendercv render X.yaml -nopng --pdf-path pdf/X.pdf               # same output path CI uses
 ```
 
-To check an edit, render it and confirm it finishes without validation errors. RenderCV validates the YAML against its schema and reports bad fields or dates. `rendercv_output/` is gitignored.
+On Windows, set `PYTHONIOENCODING=utf-8` (or `$env:PYTHONIOENCODING='utf-8'`). Otherwise RenderCV crashes with a `UnicodeEncodeError` when it prints its ✓ summary, which makes a successful render look like a failure.
+
+To check an edit, render it and confirm it finishes without validation errors. RenderCV validates the YAML against its schema and reports bad fields or dates. `rendercv_output/` is gitignored scratch. `pdf/` is CI-owned, so don't commit locally rendered PDFs there.
 
 ## CI (`.github/workflows/render.yaml`)
 
-- Runs on pushes to `main`, on `v*` tags and on manual dispatch. It renders with the `ghcr.io/rendercv/rendercv` Docker image, not the pinned local version, so a field that works locally could still break in CI if the image's version differs.
-- **It renders every `*.yaml`/`*.yml` file at the repo root.** Don't leave extra YAML files (scratch copies, alternate versions) at the root unless they are meant to be rendered too.
-- The PDF is uploaded as the `cv` workflow artifact. On a `v*` tag it is also attached to a GitHub Release.
+- **Triggers:** pushes to `main` that touch a root `*.yaml`/`*.yml` file or the workflow file itself, `v*` tags (path filters don't apply to tags) and manual dispatch. Editing README, CLAUDE.md or `pdf/` does not start it.
+- **What it renders:** on a normal push, only the root YAMLs added or modified in that push. On manual dispatch, tags, or a change to the workflow file, it renders every root YAML. **Any YAML at the root is treated as a resume**, so don't leave scratch YAML files there.
+- **Output:** `X.yaml` → `pdf/X.pdf` via `--pdf-path`. A PDF whose YAML no longer exists is deleted. The bot commits changes in `pdf/` back to `main` ("Render PDFs (...)"). Bot commits made with `GITHUB_TOKEN` don't re-trigger workflows, so there's no loop. Pull before pushing again after a resume change, because CI will have added a commit.
+- On a `v*` tag, the PDFs are attached to a GitHub Release instead of being committed.
+- CI renders with the `ghcr.io/rendercv/rendercv` Docker image, not the pinned local version, so a field that works locally could still break in CI if the image's version differs.
 
 ## Resume YAML conventions
 
