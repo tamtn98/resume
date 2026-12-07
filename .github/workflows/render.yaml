@@ -1,9 +1,9 @@
 name: Render CV
 
+# Renders each resume YAML at the repo root to pdf/<same name>.pdf and commits it to main.
 on:
   push:
     branches: [main]
-    # Only resume sources at the repo root (and this workflow) trigger a render.
     paths:
       - "*.yaml"
       - "*.yml"
@@ -13,58 +13,78 @@ on:
 permissions:
   contents: write
 
-# Only the newest commit matters: a newer push cancels an older run.
 concurrency:
   group: render-cv
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Render every root YAML to a PDF of the same name
+      - name: Pick YAML files to render
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
           shopt -s nullglob
-          files=( *.yaml *.yml )
-          if [ ${#files[@]} -eq 0 ]; then
+          all=( *.yaml *.yml )
+          if [ ${#all[@]} -eq 0 ]; then
             echo "::error::No .yaml/.yml file found at the repo root."
             exit 1
           fi
-          mkdir -p rendercv_output/pdf
-          for f in "${files[@]}"; do
-            out="rendercv_output/pdf/${f%.*}.pdf"
+
+          # Render only changed YAMLs on a normal push; everything on manual runs
+          # or when this workflow itself changes.
+          render_all=true
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ -n "$BEFORE" ] && ! [[ "$BEFORE" =~ ^0+$ ]] \
+             && git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
+             && ! git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qx '.github/workflows/render.yaml'; then
+            render_all=false
+          fi
+
+          if $render_all; then
+            printf '%s\n' "${all[@]}" > "$RUNNER_TEMP/render-list.txt"
+          else
+            git diff --name-only --diff-filter=d "$BEFORE" "$GITHUB_SHA" \
+              | grep -E '^[^/]+\.ya?ml$' > "$RUNNER_TEMP/render-list.txt" || true
+          fi
+          echo "Files to render:"; cat "$RUNNER_TEMP/render-list.txt"
+
+      - name: Render PDFs into pdf/
+        run: |
+          mkdir -p pdf
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            out="pdf/${f%.*}.pdf"
             echo "Rendering $f -> $out"
             docker run --rm -v "$PWD":/work -u "$(id -u):$(id -g)" \
               -e HOME=/tmp -w /work \
               ghcr.io/rendercv/rendercv render "$f" --pdf-path "$out" -nopng
+          done < "$RUNNER_TEMP/render-list.txt"
+
+      - name: Remove PDFs whose YAML was deleted
+        run: |
+          shopt -s nullglob
+          for p in pdf/*.pdf; do
+            base=$(basename "$p" .pdf)
+            if [ ! -f "$base.yaml" ] && [ ! -f "$base.yml" ]; then
+              echo "Removing $p"
+              rm -f "$p"
+            fi
           done
 
-      # GitHub previews PDFs stored in a branch (release assets only download).
-      # The pdf branch is force-pushed as a single commit, so it never grows history.
-      - name: Publish PDFs to the pdf branch for in-browser preview
+      - name: Commit PDFs to main
         run: |
+          git add -A pdf
+          if git diff --cached --quiet; then
+            echo "No PDF changes to commit."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch --orphan pdf
-          cp rendercv_output/pdf/*.pdf .
-          printf '%s\n' \
-            "# Resume PDFs (auto-generated)" "" \
-            "Rendered by CI from \`main\` at ${GITHUB_SHA::7}. This branch is overwritten on every resume change, so don't edit it." \
-            > README.md
-          git add -- *.pdf README.md
-          git commit -q -m "PDFs rendered from ${GITHUB_SHA::7}"
-          git push --force origin pdf
-
-      - name: Replace the "latest" release with the new PDFs
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          gh release delete latest --cleanup-tag --yes || true
-          gh release create latest rendercv_output/pdf/*.pdf \
-            --target "$GITHUB_SHA" \
-            --title "Latest resume" \
-            --notes "Rendered from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC'). This release is replaced automatically on every resume change." \
-            --latest
+          git commit -m "Render PDFs ($(git diff --cached --name-only | xargs -n1 basename | paste -sd, -))"
+          git pull --rebase origin main
+          git push origin HEAD:main
