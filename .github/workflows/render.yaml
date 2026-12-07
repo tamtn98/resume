@@ -15,76 +15,33 @@ permissions:
 
 concurrency:
   group: render-cv
-  cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Pick YAML files to render
-        env:
-          BEFORE: ${{ github.event.before }}
-        run: |
-          shopt -s nullglob
-          all=( *.yaml *.yml )
-          if [ ${#all[@]} -eq 0 ]; then
-            echo "::error::No .yaml/.yml file found at the repo root."
-            exit 1
-          fi
-
-          # Render only changed YAMLs on a normal push; everything on manual runs
-          # or when this workflow itself changes.
-          render_all=true
-          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ -n "$BEFORE" ] && ! [[ "$BEFORE" =~ ^0+$ ]] \
-             && git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
-             && ! git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qx '.github/workflows/render.yaml'; then
-            render_all=false
-          fi
-
-          if $render_all; then
-            printf '%s\n' "${all[@]}" > "$RUNNER_TEMP/render-list.txt"
-          else
-            git diff --name-only --diff-filter=d "$BEFORE" "$GITHUB_SHA" \
-              | grep -E '^[^/]+\.ya?ml$' > "$RUNNER_TEMP/render-list.txt" || true
-          fi
-          echo "Files to render:"; cat "$RUNNER_TEMP/render-list.txt"
 
       - name: Render PDFs into pdf/
         run: |
-          mkdir -p pdf
-          while IFS= read -r f; do
-            [ -n "$f" ] || continue
-            out="pdf/${f%.*}.pdf"
-            echo "Rendering $f -> $out"
+          shopt -s nullglob
+          rm -rf pdf && mkdir pdf
+          for f in *.yaml *.yml; do
+            echo "Rendering $f -> pdf/${f%.*}.pdf"
             docker run --rm -v "$PWD":/work -u "$(id -u):$(id -g)" \
               -e HOME=/tmp -w /work \
-              ghcr.io/rendercv/rendercv render "$f" --pdf-path "$out" -nopng
-          done < "$RUNNER_TEMP/render-list.txt"
-
-      - name: Remove PDFs whose YAML was deleted
-        run: |
-          shopt -s nullglob
-          for p in pdf/*.pdf; do
-            base=$(basename "$p" .pdf)
-            if [ ! -f "$base.yaml" ] && [ ! -f "$base.yml" ]; then
-              echo "Removing $p"
-              rm -f "$p"
-            fi
+              ghcr.io/rendercv/rendercv render "$f" --pdf-path "pdf/${f%.*}.pdf" -nopng
           done
 
       - name: Commit PDFs to main
         run: |
           git add -A pdf
           if git diff --cached --quiet; then
-            echo "No PDF changes to commit."
+            echo "No PDF changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Render PDFs ($(git diff --cached --name-only | xargs -n1 basename | paste -sd, -))"
+          git commit -m "Render PDFs"
           git pull --rebase origin main
           git push origin HEAD:main

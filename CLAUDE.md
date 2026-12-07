@@ -22,11 +22,10 @@ To check an edit, render it and confirm it finishes without validation errors. R
 
 ## CI (`.github/workflows/render.yaml`)
 
-- **Triggers:** pushes to `main` that touch a root `*.yaml`/`*.yml` file or the workflow file itself, plus manual dispatch. Editing README, CLAUDE.md or `pdf/` does not start it.
-- **What it renders:** on a normal push, only the root YAMLs added or modified in that push. On manual dispatch or a change to the workflow file, it renders every root YAML. **Any YAML at the root is treated as a resume**, so don't leave scratch YAML files there.
-- **Output:** `X.yaml` → `pdf/X.pdf`. A PDF whose YAML was deleted is removed. The bot commits `pdf/` changes to `main` as "Render PDFs (...)". Commits made with `GITHUB_TOKEN` don't re-trigger workflows.
+- **Triggers:** pushes to `main` that touch a root `*.yaml`/`*.yml` file or the workflow file, plus manual dispatch.
+- **What it does:** wipes `pdf/` and renders every root YAML into it (`X.yaml` → `pdf/X.pdf`), then commits `pdf/` to `main` as "Render PDFs". A deleted YAML's PDF disappears that way. **Any YAML at the root is treated as a resume**, so don't leave scratch YAML files there.
 - Because CI adds a commit after each resume push, run `git pull --rebase` before the next push. Never amend or force-push over a bot commit: doing that once reverted a YAML edit.
-- There are no releases and no `pdf` branch. Both were tried and dropped in favor of `pdf/` on `main`.
+- `README.md` lists the PDFs **by hand**. When a resume YAML is added, renamed or removed, update its link there too.
 - CI renders with the `ghcr.io/rendercv/rendercv` Docker image, not the pinned local version, so a field that works locally could still break in CI if the image's version differs.
 
 ## Resume YAML conventions
