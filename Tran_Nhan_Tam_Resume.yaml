@@ -51,7 +51,7 @@ cv:
         summary: shift, task, and maintenance tracking for oil teams.
         highlights:
           - Implemented shift management and payroll-related UI features in Angular, working with a NestJS back-end.
-      - name: Solazu JSC
+      - name: SOLAZU JSC
         start_date: 2024-06
         end_date: 2024-09
       - name: 'Contact Center Platform:'
