@@ -1,0 +1,44 @@
+name: Render CV
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Render CVs with official RenderCV image
+        run: |
+          shopt -s nullglob nocaseglob
+          files=( *.yaml *.yml )
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No .yaml/.yml file found at the repo root. Is your CV file committed and pushed?"
+            ls -la
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            echo "Rendering $f"
+            docker run --rm -v "$PWD":/work -u $(id -u):$(id -g) \
+              -e HOME=/tmp -w /work \
+              ghcr.io/rendercv/rendercv render "$f"
+          done
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv
+          path: rendercv_output/*.pdf
+
+      - name: Attach PDF to release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: rendercv_output/*.pdf

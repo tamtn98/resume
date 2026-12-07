@@ -1,0 +1,117 @@
+cv:
+  name: Trần Nhân Tâm
+  # headline: Front-end Developer
+  # TODO: add your contact details
+  location: Cau Kieu Ward, Ho Chi Minh City
+  email: trannhantam.3826@gmail.com
+  phone: "+84932068161"
+  # social_networks:
+  #   - network: LinkedIn
+  #     username: your-username
+  sections:
+    Highlights:
+      - bullet: Over 5 years of experience in front-end web application development.
+      - bullet: Proficient in JavaScript and TypeScript.
+      - bullet: Hands-on experience building web applications with Angular and React.
+      - bullet: Experience working with back-end teams on API integration, plus basic API development and debugging in Java and .NET.
+      - bullet: Experience with AI-assisted development tools in daily work.
+      - bullet: Familiar with Agile processes, Git workflows, code reviews, and coding conventions.
+    Technical Skills:
+      - name: Front-end
+        highlights:
+          - Angular, React, React Router, Redux Toolkit, RTK Query, RxJS, Formik
+          - HTML, CSS, SCSS/Sass, JavaScript, TypeScript, jQuery
+          - Bootstrap, Tailwind CSS, Angular Material, Material UI, Ant Design, Kendo UI, DevExtreme, Chart.js, React Konva
+      - name: Back-end (basic)
+        highlights:
+          - Java (Spring Boot, Quarkus), .NET
+      - name: Databases
+        highlights:
+          - PostgreSQL, Microsoft SQL Server (MSSQL)
+      - name: Authentication
+        highlights:
+          - Keycloak, IdentityServer4, Auth0
+      - name: Tools
+        highlights:
+          - Visual Studio Code, IntelliJ, Git, Postman, Docker, Figma
+          - Turborepo, ESLint
+          - Redmine, Jira
+          - 'AI: ChatGPT, Claude'
+    Experience:
+      - name: TMA Solutions
+        start_date: 2024-10
+        end_date: 2026-12
+      - name: 'IT Asset Management:'
+        summary: a cloud-based app that gives customers a centralized view of their IT infrastructure, including devices, locations, rack layouts, and reports.
+        highlights:
+          - Built a multi-step, user-defined report flow that aggregates, transforms, and validates large asset datasets, with Chart.js visualizations and Redux state shared across create and edit screens, giving tenants a clear overview of their assets and direct links to related modules.
+          - Built an interactive 2D rack view with React Konva, where users can arrange, add, and remove IT assets in real time, so they can inspect racks without visiting the server room.
+          - Owned and maintained the custom attributes feature, letting organizations define their own typed asset fields (e.g. an expiration date) beyond the app's fixed fields, with type-based inputs, a multi-value picker with validation, and separate Redux handling for create and edit flows.
+          - Integrated back-end APIs with RTK Query and contributed to Quarkus API development and debugging.
+          - Centralized shared UI libraries, theming, dependencies, and ESLint and TypeScript configurations for multiple React apps into Turborepo shared packages, unifying package versions and making security (CVE) fixes easier to apply.
+          - Clarified requirements and estimated tasks with the PM, and discussed the UI/UX of new features with the design team.
+          - '*Tech: React, React Router, Redux Toolkit, RTK Query, Material UI, Material React Table, React Query Builder, Formik, Chart.js, React Konva, Turborepo, Java Quarkus, PostgreSQL, Keycloak*'
+      - name: 'ESG Data Collection Platform:'
+        summary: an enterprise platform for collecting and reporting ESG data through client-specific forms.
+        highlights:
+          - Migrated legacy data-entry forms to the new version using the team's form builder library.
+      - name: 'Oil Pipeline Workforce Management:'
+        summary: a system for tracking work hours, tasks, and pipeline maintenance for oil industry teams.
+        highlights:
+          - Implemented and maintained UI features in Angular, working with a NestJS back-end.
+      - name: Solazu JSC
+        start_date: 2024-06
+        end_date: 2024-09
+        highlights:
+          - Implemented and maintained UI features in AngularJS and Redux for a cloud contact center platform.
+      - name: CT&P Solutions JSC
+        start_date: 2021-03
+        end_date: 2024-06
+      - name: 'Data Service:'
+        summary: a web app that automates supply chain processes such as royalty fee calculation, plus data warehousing and Excel report import/export.
+        highlights:
+          - Built Angular screens for supply chain workflows, using Angular Material and DevExtreme forms and paginated DevExtreme data grids.
+          - Helped build a Spring Boot flow that imports Excel files with varying sheet formats, replacing the manual transformation and data extraction employees previously did by hand.
+          - Troubleshot and fixed reported issues.
+          - '*Tech: Angular, Angular Material, DevExtreme, Java Spring Boot, MSSQL, SSIS*'
+      - name: 'Operation Management System:'
+        summary: a web app for employees of an outdoor-structures company to manage customer orders, user accounts, product configurations, and delivery workflows.
+        highlights:
+          - Implemented UI features in Angular and React with Kendo UI.
+          - Contributed to .NET back-end API development.
+          - Integrated authentication with IdentityServer4 and Auth0.
+          - '*Tech: Angular, React, Kendo UI, .NET, MSSQL, MongoDB, IdentityServer4, Auth0*'
+      - name: 'Attendance & Leave Management:'
+        summary: an internal system for managing employee attendance, work logs, and leave.
+        highlights:
+          - Implemented UI features in React, working with a Spring Boot back-end.
+    Education:
+      - institution: University of Information Technology, Vietnam National University Ho Chi Minh City (VNU-HCM)
+        degree: Bachelor of Engineering
+        area: Information Systems
+        start_date: 2016
+        end_date: 2021
+design:
+  theme: sb2nov
+  entries:
+    date_and_location_width: 3.3cm
+    allow_page_break: true
+  templates:
+    single_date: MONTH_IN_TWO_DIGITS/YEAR
+    normal_entry:
+      main_column: |-
+        **NAME** SUMMARY
+        HIGHLIGHTS
+      date_and_location_column: DATE
+    education_entry:
+      main_column: |-
+        **INSTITUTION**
+        DEGREE in AREA
+      degree_column:
+      date_and_location_column: DATE
+locale:
+  language: english
+settings:
+  render_command:
+    dont_generate_markdown: true
+    dont_generate_html: true
