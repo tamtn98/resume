@@ -58,7 +58,7 @@ cv:
         summary: a cloud-based contact center app for customer support teams.
         highlights:
           - Implemented and maintained UI features in AngularJS and Redux.
-      - name: CT&P Solutions JSC
+      - name: CTNP Solutions JSC
         start_date: 2021-03
         end_date: 2024-06
       - name: 'Data Service:'
