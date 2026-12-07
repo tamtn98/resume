@@ -85,17 +85,41 @@ jobs:
             fi
           done
 
+      - name: Update PDF list in README
+        run: |
+          shopt -s nullglob
+          start='<!-- pdf-list:start -->'
+          end='<!-- pdf-list:end -->'
+          if ! grep -qF "$start" README.md || ! grep -qF "$end" README.md; then
+            echo "::warning::README.md has no pdf-list markers; skipping."
+            exit 0
+          fi
+          list="$RUNNER_TEMP/pdf-list.md"
+          : > "$list"
+          for p in pdf/*.pdf; do
+            echo "- [$(basename "$p")](<$p>)" >> "$list"
+          done
+          [ -s "$list" ] || echo "_No PDFs yet._" > "$list"
+          S="$start" E="$end" LIST="$list" awk '
+            index($0, ENVIRON["S"]) { print; while ((getline l < ENVIRON["LIST"]) > 0) print l; skip = 1; next }
+            index($0, ENVIRON["E"]) { skip = 0 }
+            !skip { print }
+          ' README.md > "$RUNNER_TEMP/README.md"
+          mv "$RUNNER_TEMP/README.md" README.md
+
       - name: Commit PDFs to main
         if: github.ref == 'refs/heads/main'
         run: |
-          git add -A pdf
+          git add -A pdf README.md
           if git diff --cached --quiet; then
             echo "No PDF changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Render PDFs ($(git diff --cached --name-only | xargs -n1 basename | paste -sd, -))"
+          pdfs=$(git diff --cached --name-only -- pdf | xargs -r -n1 basename | paste -sd, -)
+          if [ -n "$pdfs" ]; then msg="Render PDFs ($pdfs)"; else msg="Update PDF list in README"; fi
+          git commit -m "$msg"
           git pull --rebase origin main
           git push origin HEAD:main
 

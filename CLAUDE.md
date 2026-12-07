@@ -25,6 +25,7 @@ To check an edit, render it and confirm it finishes without validation errors. R
 - **Triggers:** pushes to `main` that touch a root `*.yaml`/`*.yml` file or the workflow file itself, `v*` tags (path filters don't apply to tags) and manual dispatch. Editing README, CLAUDE.md or `pdf/` does not start it.
 - **What it renders:** on a normal push, only the root YAMLs added or modified in that push. On manual dispatch, tags, or a change to the workflow file, it renders every root YAML. **Any YAML at the root is treated as a resume**, so don't leave scratch YAML files there.
 - **Output:** `X.yaml` → `pdf/X.pdf` via `--pdf-path`. A PDF whose YAML no longer exists is deleted. The bot commits changes in `pdf/` back to `main` ("Render PDFs (...)"). Bot commits made with `GITHUB_TOKEN` don't re-trigger workflows, so there's no loop. Pull before pushing again after a resume change, because CI will have added a commit.
+- The README's PDF list, between `<!-- pdf-list:start -->` and `<!-- pdf-list:end -->`, is regenerated from `pdf/*.pdf` on every run and committed with the PDFs. Don't edit between the markers by hand. Text outside them is kept.
 - On a `v*` tag, the PDFs are attached to a GitHub Release instead of being committed.
 - CI renders with the `ghcr.io/rendercv/rendercv` Docker image, not the pinned local version, so a field that works locally could still break in CI if the image's version differs.
 
