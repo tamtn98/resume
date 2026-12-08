@@ -27,6 +27,8 @@ cv:
         details: PostgreSQL, Microsoft SQL Server (MSSQL), Keycloak
       - label: Tools
         details: Visual Studio Code, IntelliJ, Git, Postman, Docker, Figma, Turborepo, ESLint, Jira, ChatGPT, Claude
+      - label: English
+        details: Upper Intermediate (B2)
     Experience:
       - name: TMA Solutions
         start_date: 2024-10
@@ -83,10 +85,10 @@ cv:
         area: Information Systems
         start_date: 2016
         end_date: 2021
-    Certifications:
-      - name: 'VNU-EPT'
-        summary: XXX
-        date: 1970-01
+    # Certifications:
+    #   - name: 'VNU-EPT'
+    #     summary: XXX
+    #     date: 1970-01
 design:
   theme: sb2nov
   page:
