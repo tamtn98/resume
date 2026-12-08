@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
 cv:
   name: Trần Nhân Tâm
-  headline: Developer
+  headline: Front-end Developer
   location: Cau Kieu Ward, Ho Chi Minh City
   email: trannhantam.3826@gmail.com
   phone: "+84932068161"
