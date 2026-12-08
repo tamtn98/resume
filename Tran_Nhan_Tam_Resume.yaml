@@ -36,11 +36,11 @@ cv:
       - name: 'IT Asset Management:'
         summary: a cloud-based app that gives customers a centralized view of their IT infrastructure, including devices, locations, rack layouts, and reports.
         highlights:
-          - Built a multi-step, user-defined report flow with Chart.js visualizations and shared Redux state, giving tenants a clear overview of their assets and direct links to related modules.
-          - Built an interactive 2D rack view with React Konva, where users can arrange, add, and remove IT assets in real time, so they can inspect racks without visiting the server room.
+          - Built a multi-step report flow with Chart.js visualizations and shared Redux state, giving tenants a clear overview of their assets and direct links to related modules.
+          - Built an interactive 2D rack view with React Konva, where users can inspect and manage IT assets in real time, so they can inspect racks without visiting the server room.
           - Owned and maintained the custom attributes feature, letting organizations define their own typed asset fields (e.g. an expiration date), with type-based inputs and a validated multi-value picker.
           - Integrated back-end APIs with RTK Query and contributed to Quarkus API development and debugging.
-          - Helped maintain Keycloak's Apache FreeMarker templates.
+          - Helped maintain Keycloak FreeMarker templates.
           - Centralized shared UI libraries, theming, dependencies, and ESLint/TypeScript configs for multiple React apps into Turborepo packages, unifying versions and simplifying security (CVE) fixes.
           - Clarified requirements and estimated tasks with the PM, and discussed the UI/UX of new features with the design team.
           - '*Tech: React, Redux Toolkit, Material UI, Material React Table, React Query Builder, Formik, Turborepo, Java Quarkus, PostgreSQL, Keycloak*'
