@@ -37,7 +37,7 @@ cv:
         summary: a cloud-based app that gives customers a centralized view of their IT infrastructure, including devices, locations, rack layouts, and reports.
         highlights:
           - Built a multi-step report flow with Chart.js visualizations and shared Redux state, giving tenants a clear overview of their assets and direct links to related modules.
-          - Built an interactive 2D rack view with React Konva, where users can inspect and manage IT assets in real time, so they can inspect racks without visiting the server room.
+          - Built an interactive 2D rack view with React Konva, where users can view and manage IT assets in real time, so they can inspect racks without visiting the server room.
           - Owned and maintained the custom attributes feature, letting organizations define their own typed asset fields (e.g. an expiration date), with type-based inputs and a validated multi-value picker.
           - Integrated back-end APIs with RTK Query and contributed to Quarkus API development and debugging.
           - Helped maintain Keycloak FreeMarker templates.
