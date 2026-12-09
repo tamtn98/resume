@@ -45,10 +45,10 @@ cv:
         highlights:
           - Built a multi-step report flow with Chart.js visualizations and shared Redux state, giving tenants an overview of their assets and direct links to related modules.
           - Built an interactive 2D rack view with React Konva that turns raw rack and device data into a visual layout, with drag-and-drop to arrange devices and changes synced to the back-end through Redux and RTK Query.
-          - Owned and maintained the custom attributes feature, letting organizations define their own typed asset fields (e.g. an expiration date), with type-based inputs and a validated multi-value picker.
+          - Developed and maintained the front-end of the custom attributes feature from design refinement through release, letting organizations define their own typed asset fields (e.g. an expiration date), with type-based inputs and a validated multi-value picker.
           - Centralized shared UI libraries, theming, dependencies and ESLint/TypeScript configs for 4 React apps into Turborepo packages, unifying versions and simplifying security (CVE) fixes.
           - Integrated back-end APIs with RTK Query and made smaller changes to Quarkus APIs.
-          - Worked with the PM on requirements and estimates, and with designers on the UI/UX of new features.
+          - Worked with the PM on requirements and estimates.
           - '*Tech: React, Redux Toolkit, Material UI, Material React Table, React Query Builder, Formik, Turborepo, Java Quarkus, PostgreSQL, Keycloak*'
       - name: 'ESG Data Collection Platform:'
         summary: an enterprise platform for ESG data reporting. Team of ~15.
