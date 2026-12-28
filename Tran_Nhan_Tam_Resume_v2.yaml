@@ -23,8 +23,8 @@ cv:
         details: Java (Quarkus), .NET
       - label: Databases & Authentication
         details: PostgreSQL, Microsoft SQL Server (MSSQL), Keycloak
-      - label: Tools
-        details: Visual Studio Code, IntelliJ, Git, Postman, Docker, Figma, Turborepo, ESLint, Jira, ChatGPT, Claude
+      - label: Tooling
+        details: Turborepo, ESLint, Git, Docker, Figma, Claude Code (AI-assisted development)
       - label: English
         details: Professional working proficiency
     Experience:
