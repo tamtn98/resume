@@ -37,7 +37,7 @@ cv:
         start_date: 2026-06
         end_date: 2026-12
         highlights:
-          - Evaluated and integrated speech-to-text models for a voice ordering pipeline, where transcribed speech is passed to an LLM that creates orders through MCP tools.
+          - Evaluated and integrated speech-to-text models so customers can order by voice, with an LLM turning the transcript into POS orders (speech-to-text, LLM, MCP).
       - name: 'IT Asset Management:'
         summary: a cloud-based app that gives customers a centralized view of their IT infrastructure, including devices, locations, rack layouts, and reports. Team of 6.
         start_date: 2025-06
@@ -53,13 +53,13 @@ cv:
         start_date: 2025-01
         end_date: 2025-05
         highlights:
-          - Migrated 10+ legacy data-entry forms to the new version using the team's form builder library.
+          - Migrated 10+ legacy data-entry forms to the new platform (in-house form builder library).
       - name: 'Oil Pipeline Workforce Management:'
         summary: shift, task, and maintenance tracking for oil teams.
         start_date: 2024-10
         end_date: 2024-11
         highlights:
-          - Implemented shift management and payroll-related UI features in Angular, integrated with NestJS back-end APIs.
+          - Built shift-scheduling forms and salary/bonus calculation features for onsite engineers (Angular, NestJS).
       - name: SOLAZU JSC
         summary: Web Application Developer
         start_date: 2024-06
@@ -67,7 +67,7 @@ cv:
       - name: 'Contact Center Platform:'
         summary: a cloud-based contact center app for customer support teams.
         highlights:
-          - Implemented and maintained UI features in AngularJS and Redux.
+          - Implemented and maintained features of the web app that support agents work in (AngularJS, Redux).
       - name: CT&P Solutions JSC
         summary: Web Application Developer
         start_date: 2021-03
@@ -75,19 +75,19 @@ cv:
       - name: 'Data Service:'
         summary: a web app that automates supply chain processes such as royalty fee calculation, plus data warehousing and Excel report import/export.
         highlights:
-          - Built Angular screens for supply chain workflows that present large datasets, using Angular Material, DevExtreme forms and paginated DevExtreme data grids on top of heavy back-end APIs.
-          - Built the Angular front-end for an Excel import feature that handles varying sheet formats, automating a manual import process.
+          - Built screens that let staff browse and work with large supply chain datasets through forms and paginated data grids (Angular, Angular Material, DevExtreme).
+          - Built the front-end of an Excel import feature that accepts varying sheet formats, automating a manual import process (Angular).
           - '*Tech: Angular, Angular Material, DevExtreme, .NET, MSSQL, SSIS*'
       - name: 'Operation Management System:'
         summary: a web app for employees of an outdoor-structures company to manage customer orders, user accounts, product configurations, and delivery workflows.
         highlights:
-          - Implemented UI features in Angular and React with Kendo UI.
+          - Implemented features across the employee-facing web app (Angular, React, Kendo UI).
           - Contributed to .NET back-end APIs.
           - '*Tech: Angular, React, Kendo UI, .NET, MSSQL, MongoDB, IdentityServer4, Auth0*'
       - name: 'Attendance & Leave Management:'
         summary: an internal app for attendance, work logs, and leave.
         highlights:
-          - Built personal attendance, leave management, and settings screens in React, working with a .NET back-end.
+          - Built screens for employees to track their attendance, request leave and manage settings (React, .NET).
     Education:
       - institution: University of Information Technology, Vietnam National University Ho Chi Minh City (VNU-HCM)
         degree: Bachelor of Engineering
@@ -107,7 +107,7 @@ design:
     space_between_regular_entries: 0.8em
   entries:
     date_and_location_width: 3.3cm
-    allow_page_break: true
+    allow_page_break: false
   templates:
     single_date: MONTH_IN_TWO_DIGITS/YEAR
     normal_entry:
