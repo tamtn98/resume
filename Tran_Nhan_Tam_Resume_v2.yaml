@@ -11,7 +11,7 @@ cv:
   sections:
     Highlights:
       - bullet: Front-end developer with 5+ years building data-heavy enterprise web apps (IT asset management, supply chain, workforce management).
-      - bullet: Shipped production features in Angular, AngularJS and React, switching stacks across projects and teams.
+      - bullet: Shipped production features in Angular and React, switching stacks across projects and teams.
       - bullet: 'Front-end architecture: consolidated 4 React apps into a Turborepo monorepo with shared UI libraries, theming and configs.'
       - bullet: Works closely with back-end teams on API integration, with hands-on changes in .NET and Java (Quarkus).
     Technical Skills:
